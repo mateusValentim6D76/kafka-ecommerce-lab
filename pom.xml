@@ -14,6 +14,7 @@
     <groupId>dev.mvalentim.kafkalab</groupId>
     <artifactId>kafka-ecommerce-lab</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
 
     <name>kafka-ecommerce-lab</name>
     <description>kafka lab com Java 21</description>
@@ -26,7 +27,7 @@
     </properties>
 
     <modules>
-
+        <module>post-01-transactional-outbox</module>
     </modules>
 
 </project>
