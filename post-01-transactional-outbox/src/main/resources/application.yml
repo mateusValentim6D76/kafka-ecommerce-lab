@@ -1,8 +1,22 @@
 spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/outbox
+    username: outbox
+    password: outbox
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
   application:
     name: post-01-transactional-outbox
   kafka:
     bootstrap-servers: localhost:9092 # listener host
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        max.block.ms: 5000
+
 
 server:
   port: 8081

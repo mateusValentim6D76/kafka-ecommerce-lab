@@ -10,7 +10,7 @@ public class KafkaTopicConfig {
 
     @Bean
     public NewTopic orderEventsTopic(){
-        return TopicBuilder.name("order-name")
+        return TopicBuilder.name("order-events")
                 .partitions(3)
                 .replicas(1)
                 .build();

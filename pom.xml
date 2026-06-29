@@ -28,6 +28,7 @@
 
     <modules>
         <module>post-01-transactional-outbox</module>
+        <module>inventory-service</module>
     </modules>
 
 </project>
