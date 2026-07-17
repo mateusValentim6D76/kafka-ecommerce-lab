@@ -13,8 +13,8 @@ import java.util.UUID;
 
 public interface OutboxEventRepository extends JpaRepository<OutboxEvent, UUID> {
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE) // for update
-    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "-2")) //skip lpcked
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "-2"))
     @Query("select e from OutboxEvent e where e.published = false order by e.createdAt asc")
     List<OutboxEvent> findPendingForUpdateSkipLocked(Pageable pageable);
 }

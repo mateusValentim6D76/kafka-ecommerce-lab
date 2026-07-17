@@ -28,13 +28,6 @@ public class OutboxRelay {
     @Scheduled(fixedDelay = 20000)
     @Transactional
     public void publishPendingEvent() {
-        /*
-         pega ate 100 eventos NAO travados por outra instancia
-         O PageRequest.of(0, 100) vira LIMIT 100 no SQL
-         O lock segura essas 100 linhas até o commit (quando viram published = true)
-         entao outra instancia nunca pega as mesmas
-         */
-
         List<OutboxEvent> pending = outboxEventRepository.findPendingForUpdateSkipLocked(PageRequest.of(0, 100));
         if (pending.isEmpty()) {
             return;

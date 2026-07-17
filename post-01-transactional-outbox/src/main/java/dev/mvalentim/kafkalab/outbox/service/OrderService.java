@@ -22,7 +22,7 @@ public class OrderService {
     }
 
     @Transactional
-    public Order placerOrder(String customerId, BigDecimal totalAmount, boolean simulateFailure) {
+    public Order placerOrder(String customerId, BigDecimal totalAmount) {
         var saved = orderRepository.save(new Order(customerId, totalAmount, "CREATED", Instant.now()));
 
         var payload = "{\"orderId\":\"" + saved.getId()
@@ -33,9 +33,6 @@ public class OrderService {
         var outboxEvent = new OutboxEvent("Order", saved.getId().toString(), "OrderPlaced", payload);
         outboxEventRepository.save(outboxEvent);
 
-        if (simulateFailure) {
-            throw new RuntimeException("Falha de negocio APOS publicar no Kafka (simulada)");
-        }
         return saved;
     }
 }

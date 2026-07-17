@@ -18,9 +18,8 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<Order> create(@RequestBody CreateOrderRequest request,
-                                        @RequestParam(defaultValue = "false") boolean simulateFailure){
-        var orderSaved = orderService.placerOrder(request.customerId(), request.totalAmount(), simulateFailure);
+    public ResponseEntity<Order> create(@RequestBody CreateOrderRequest request){
+        var orderSaved = orderService.placerOrder(request.customerId(), request.totalAmount());
         return ResponseEntity.ok(orderSaved);
     }
 }
