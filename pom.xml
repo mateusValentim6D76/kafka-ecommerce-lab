@@ -29,6 +29,7 @@
     <modules>
         <module>post-01-transactional-outbox</module>
         <module>inventory-service</module>
+        <module>post-02-consumer-groups</module>
     </modules>
 
 </project>
